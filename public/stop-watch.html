@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+        }
+        .container{
+            width:600px;
+            display: grid;
+            grid-template-columns: 3fr 3fr 3fr 3fr;
+            height: 60px;
+            margin-top: 200px;
+        }
+        .container div{
+            border:1px solid gray;
+            padding: 20px;
+            font-family: Arial;
+            font-size: 30px;
+            color:grey;
+        }
+    </style>
+    <script>
+        var ms=0;
+        var s=0;
+        var m=0;
+        var h=0;
+        function StopWatch(){
+            ms++;
+            if(ms===999){
+                s++;
+                ms=0;
+            }
+            if(s===59){
+                m++;
+                s=0;
+            }
+            if(m===59){
+                h++;
+                m=0
+            }
+            document.getElementById("lblMilliSec").innerHTML=ms+"ms";
+            document.getElementById("lblSec").innerHTML=s+"s";
+            document.getElementById("lblMin").innerHTML=m+"m";
+            document.getElementById("lblHrs").innerHTML=h+"h";
+        }
+
+        var thread;
+        function StartClick(){
+            thread=setInterval(StopWatch,1);
+        }
+        function ClearClick(){
+            clearInterval(thread);
+            s=0;
+            ms=0;
+            h=0;
+            m=0;
+            document.getElementById("lblMilliSec").innerHTML=ms+"<sub>ms</sub>";
+            document.getElementById("lblSec").innerHTML=s+"<sub>s</sub>";
+            document.getElementById("lblMin").innerHTML=m+"m";
+            document.getElementById("lblHrs").innerHTML=h+"h";
+        }
+    </script>
+</head>
+<body>
+    <div>
+        <div class="container">
+            <div>
+                <span id="lblHrs">00<sub>h</sub></span>
+            </div>
+            <div>
+                <span id="lblMin">00<sub>m</sub></span>
+            </div>
+            <div>
+                <span id="lblSec">00<sub>s</sub></span>
+            </div>
+            <div>
+                <span id="lblMilliSec">000<sub>ms</sub></span>
+            </div>
+        </div>
+        <br><br>
+        <button onclick="StartClick()">Start</button>
+        <button onclick="ClearClick()">Stop</button>
+    </div>
+</body>
+</html>
